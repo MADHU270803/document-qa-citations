@@ -1,0 +1,21 @@
+chunk_size,question,answer,top_score,hit@1,hit@4,faithful,relevant,correct,latency_s,cost_usd
+200,When was Nimbus Labs founded?,Nimbus Labs was founded in 2019[1].,0.712,1,1,1,1,1,1.44,0.00014205
+200,Where is the head office?,I don't know,0.475,0,0,,,0,0.09,0.0
+200,How many employees does the company have?,The company has 120 employees. [2],0.561,0,1,1,1,1,1.36,0.00016154000000000003
+200,What is the main product called?,The company's main product is called **ClinicFlow**.[1][2],0.599,1,1,1,1,1,2.12,0.00014145000000000002
+200,What are the core hours?,The core hours are from **11:00 AM to 4:00 PM**[1].,0.676,1,1,1,1,1,1.11,0.00015289
+200,How many days a week can I work remotely?,You can work remotely up to three days per week. [1],0.782,1,1,1,1,1,1.62,0.00014653
+200,Can a new joiner work from home in the first month?,I don't know,0.64,1,1,,,0,1.76,0.00014556000000000004
+200,How much annual leave do I get?,You receive **24 days of paid annual leave per year**[1],0.742,1,1,1,1,1,0.99,0.00016743000000000001
+200,When do I need a medical certificate?,A medical certificate is required for sick leave that lasts longer than 2 consecutive days. [2],0.61,0,1,1,1,1,4.14,0.00014926
+200,How many unused leave days carry forward?,Up to 8 unused annual leave days can be carried forward to the next year. [1],0.74,1,1,1,1,1,3.54,0.00015188000000000002
+200,How long is paternity leave?,Paternity leave is 4 weeks. [1] [2],0.829,1,1,1,1,1,1.36,0.00012392000000000002
+200,What is the home office allowance?,"The home office allowance is **15,000 rupees**[1].",0.715,1,1,1,1,1,2.67,0.00012219000000000002
+200,What is the deadline for expense claims?,"Expense claims must be submitted within **30 days** of the purchase, along with a receipt. [1]",0.662,1,1,1,1,1,1.71,0.00012668
+200,How much is the learning budget?,"The learning budget is 40,000 rupees per employee. [1]",0.703,1,1,1,1,1,1.65,0.00016202
+200,In which months are performance reviews?,"Performance reviews happen twice a year, in **April and October**[1].",0.601,1,1,1,1,1,1.21,0.00014759000000000002
+200,What is the minimum password length?,The minimum password length is 14 characters[1].,0.655,1,1,1,1,1,5.3,0.00014142
+200,How soon must I report a lost laptop?,A lost or stolen laptop must be reported to the IT team within **2 hours** of discovery. [1],0.664,1,1,1,1,1,1.33,0.00017352000000000003
+200,What is the dress code?,I don't know,0.509,,,,,1,0.1,0.0
+200,Who is the CEO?,I don't know,0.462,,,,,1,0.08,0.0
+200,Does the company provide health insurance?,I don't know,0.55,,,,,1,3.4,0.00015837999999999998

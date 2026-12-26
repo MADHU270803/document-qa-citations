@@ -1,0 +1,52 @@
+import streamlit as st
+
+from ingest import extract_pages, split_pages
+from rag import answer
+from store import build_store
+
+st.set_page_config(page_title="Document Q&A with Citations")
+st.title("Document Q&A with Citations")
+
+files = st.sidebar.file_uploader("Upload PDFs", type="pdf", accept_multiple_files=True)
+if not files:
+    st.info("Upload one or more PDFs in the sidebar to start.")
+    st.stop()
+
+# Rebuild the index only when the uploaded files change
+key = tuple(f.file_id for f in files)
+if st.session_state.get("key") != key:
+    with st.spinner("Reading and indexing..."):
+        pages = [p for f in files for p in extract_pages(f.getvalue(), f.name)]
+        if not pages:
+            st.error("No text found. Scanned PDFs are not supported.")
+            st.stop()
+        st.session_state.store = build_store(split_pages(pages))
+        st.session_state.key = key
+        st.session_state.history = []
+
+
+def show(question, result):
+    st.chat_message("user").write(question)
+    with st.chat_message("assistant"):
+        st.write(result["answer"])
+        for n, file, page in result["citations"]:
+            st.caption(f"[{n}] {file}, page {page}")
+        with st.expander("Retrieved chunks"):
+            for i, (doc, score) in enumerate(result["chunks"], start=1):
+                st.markdown(f"**[{i}] {doc.metadata['file']}, page "
+                            f"{doc.metadata['page']}** (score {score:.3f})")
+                st.text(doc.page_content)
+        st.caption(f"{result['latency']:.2f}s | ${result['cost']:.6f}")
+
+
+for question, result in st.session_state.history:
+    show(question, result)
+
+if question := st.chat_input("Ask about your documents"):
+    try:
+        result = answer(st.session_state.store, question)
+    except Exception as error:
+        st.error(f"Could not get an answer: {error}")
+    else:
+        st.session_state.history.append((question, result))
+        show(question, result)

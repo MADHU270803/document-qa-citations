@@ -1,0 +1,10 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+streamlit
+pymupdf
+langchain-text-splitters
+langchain-chroma
+langchain-huggingface
+sentence-transformers
+groq
+python-dotenv
