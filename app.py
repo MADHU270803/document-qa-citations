@@ -2,7 +2,7 @@ import streamlit as st
 
 from ingest import extract_pages, split_pages
 from memory import standalone_question
-from rag import answer
+from rag import answer, pages_label
 from store import build_store
 
 st.set_page_config(page_title="Document Q&A with Citations")
@@ -33,11 +33,11 @@ def show(question, result):
             st.caption(f"Searched for: {result['searched']}")
         st.write(result["answer"])
         for n, file, page in result["citations"]:
-            st.caption(f"[{n}] {file}, page {page}")
+            st.caption(f"[{n}] {file}, {page}")
         with st.expander("Retrieved chunks"):
             for i, (doc, score) in enumerate(result["chunks"], start=1):
-                st.markdown(f"**[{i}] {doc.metadata['file']}, page "
-                            f"{doc.metadata['page']}** (score {score:.3f})")
+                st.markdown(f"**[{i}] {doc.metadata['file']}, "
+                            f"{pages_label(doc.metadata)}** (score {score:.3f})")
                 st.text(doc.page_content)
         st.caption(f"{result['latency']:.2f}s | ${result['cost']:.6f}")
 
