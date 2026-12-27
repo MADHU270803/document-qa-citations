@@ -2,9 +2,13 @@
 
 
 
-Upload PDFs and ask questions. Answers come from the documents, cite the file
+Upload PDFs and ask questions. Answers come from the documents and cite the file
 
-and page, and the app says "I don't know" when the evidence is missing.
+and page. The app says "I don't know" when the evidence is missing.
+
+
+
+\*\*Live demo:\*\* https://document-app-citationsgit-2rgn3rys63itqdrscto79x.streamlit.app/
 
 
 
@@ -16,19 +20,25 @@ gpt-oss-20b on Groq
 
 \## How it works
 
-1\. Extract text page by page, keeping file name and page number
+1\. Extract text from each PDF page, keeping file name and page number
 
-2\. Split into overlapping chunks and embed them
+2\. Split into overlapping 100-token chunks, which may cross pages
 
-3\. Retrieve the top 4 chunks
+3\. Embed the chunks and retrieve the top 8
 
 4\. Refuse if the best score is below 0.45, otherwise answer with citations
 
 
 
-\## Results
+It also rewrites follow-up questions and shows the closest source sentence for
 
-20 questions (3 unanswerable) on a 6-page test handbook:
+each citation.
+
+
+
+\## Chunk size comparison
+
+First version (4 chunks, split page by page), 20 questions, 6-page test handbook:
 
 
 
@@ -48,15 +58,33 @@ gpt-oss-20b on Groq
 
 | Median latency | 1.05s | 1.29s |
 
-| Average cost per query (paid rate) | $0.000111 | $0.000212 |
+| Cost per query (paid rate) | $0.000111 | $0.000212 |
+
+
+
+\## Real-document test
+
+Current version on the NIST AI Risk Management Framework (48 pages):
+
+
+
+\- Tuning set: 13/15 correct, faithfulness 91%, median latency 1.20s
+
+\- 15 new questions: 13/15 correct (graded by an AI assistant)
 
 
 
 \## Limitations
 
-\- The test set is small, and the cut-off was tuned on it
+\- Small test sets
+
+\- It can wrongly say "I don't know", or give a vague answer
+
+\- Words split across PDF lines can be missed by search
 
 \- Scanned PDFs are not supported
+
+\- Retrieved text is sent to Groq
 
 
 
