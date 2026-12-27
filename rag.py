@@ -33,7 +33,7 @@ def log(row: dict):
         writer.writerow(row)
 
 
-def answer(store, question: str, k: int = 4) -> dict:
+def answer(store, question: str, k: int = 8) -> dict:
     start = time.perf_counter()
     hits = retrieve(store, question, k)
     top_score = hits[0][1] if hits else 0.0

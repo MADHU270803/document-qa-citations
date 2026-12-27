@@ -1,0 +1,16 @@
+question,expected,page
+By when is a formal review with AI community input expected?,No later than 2028,3
+How does the framework define risk?,"A composite measure of an event's probability and the magnitude of its consequences",9
+Does the AI RMF prescribe a risk tolerance?,No,12
+What should happen if an AI system presents unacceptable negative risk?,Development and deployment should cease safely until risks can be managed,13
+Which trustworthiness characteristic is a necessary condition for the others?,Valid and reliable,17
+What are the three major categories of AI bias?,"Systemic, computational and statistical, and human-cognitive",23
+Which function would most users start with after GOVERN?,MAP,26
+What question does explainability answer?,How a decision was made,22
+Who takes responsibility for decisions about AI risks under GOVERN 2.3?,Executive leadership,28
+What does MANAGE 2.4 require for systems that behave inconsistently with intended use?,"Mechanisms to supersede, disengage or deactivate them",37
+What is a Target Profile?,The outcomes needed to achieve the desired AI risk management goals,38
+Who are the key AI actors responsible for AI governance?,"Organizational management, senior leadership and the Board of Directors",42
+What is the fine for not following the framework?,I don't know,0
+How much does AI RMF certification cost?,I don't know,0
+What does the framework say about the EU AI Act?,I don't know,0
