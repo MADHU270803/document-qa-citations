@@ -1,6 +1,7 @@
 import streamlit as st
 
 from ingest import extract_pages, split_pages
+from memory import standalone_question
 from rag import answer
 from store import build_store
 
@@ -28,6 +29,8 @@ if st.session_state.get("key") != key:
 def show(question, result):
     st.chat_message("user").write(question)
     with st.chat_message("assistant"):
+        if result["searched"] != question:
+            st.caption(f"Searched for: {result['searched']}")
         st.write(result["answer"])
         for n, file, page in result["citations"]:
             st.caption(f"[{n}] {file}, page {page}")
@@ -44,7 +47,9 @@ for question, result in st.session_state.history:
 
 if question := st.chat_input("Ask about your documents"):
     try:
-        result = answer(st.session_state.store, question)
+        searched = standalone_question(question, st.session_state.history)
+        result = answer(st.session_state.store, searched)
+        result["searched"] = searched
     except Exception as error:
         st.error(f"Could not get an answer: {error}")
     else:
