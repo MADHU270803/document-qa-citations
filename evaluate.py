@@ -54,13 +54,13 @@ def evaluate(size, questions, pages):
     rows = []
     for number, q in enumerate(questions, start=1):
         result = with_retry(lambda: answer(store, q["question"]))
-        hit_pages = [range(d.metadata["page"], d.metadata["last_page"] + 1) for d, _ in result["chunks"]]
+        hit_pages = [d.metadata["page"] for d, _ in result["chunks"]]
         answerable = q["page"] != "0"
         refused = result["answer"].startswith(REFUSAL)
         row = {"chunk_size": size, "question": q["question"], "answer": result["answer"],
                "top_score": round(result["chunks"][0][1], 3),
-               "hit@1": int(int(q["page"]) in hit_pages[0]) if answerable else "",
-               "hit@4": int(any(int(q["page"]) in r for r in hit_pages)) if answerable else "",
+               "hit@1": int(hit_pages[0] == int(q["page"])) if answerable else "",
+               "hit@4": int(int(q["page"]) in hit_pages) if answerable else "",
                "faithful": "", "relevant": "",
                "correct": int(refused and not answerable),
                "latency_s": round(result["latency"], 2), "cost_usd": result["cost"]}
