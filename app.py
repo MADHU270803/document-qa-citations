@@ -4,6 +4,7 @@ from ingest import extract_pages, split_pages
 from memory import standalone_question
 from rag import answer, pages_label
 from store import build_store
+from verify import check_citations
 
 st.set_page_config(page_title="Document Q&A with Citations")
 st.title("Document Q&A with Citations")
@@ -34,6 +35,16 @@ def show(question, result):
         st.write(result["answer"])
         for n, file, page in result["citations"]:
             st.caption(f"[{n}] {file}, {page}")
+            for check in result["checks"]:
+                if check["n"] != n:
+                    continue
+                if check["ok"]:
+                    st.caption(f"Closest source sentence: \"{check['sentence']}\"")
+                else:
+                    reason = (f"number not in source: {', '.join(check['missing'])}"
+                              if check["missing"] else "weak match")
+                    st.warning(f"Check this citation ({reason}). Closest sentence: "
+                               f"\"{check['sentence']}\"")
         with st.expander("Retrieved chunks"):
             for i, (doc, score) in enumerate(result["chunks"], start=1):
                 st.markdown(f"**[{i}] {doc.metadata['file']}, "
@@ -50,6 +61,8 @@ if question := st.chat_input("Ask about your documents"):
         searched = standalone_question(question, st.session_state.history)
         result = answer(st.session_state.store, searched)
         result["searched"] = searched
+        result["checks"] = (check_citations(result["answer"], result["chunks"])
+                            if result["citations"] else [])
     except Exception as error:
         st.error(f"Could not get an answer: {error}")
     else:
