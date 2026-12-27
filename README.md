@@ -2,77 +2,95 @@
 
 
 
-\*\*Live demo:\*\* https://document-app-citationsgit-2rgn3rys63itqdrscto79x.streamlit.app/
+A small app where you upload PDFs and ask questions about them. Each answer
+
+shows the file and page it came from. If the answer isn't in your files, it
+
+should say "I don't know".
 
 
 
-Upload PDFs and ask questions. Answers come from the documents, cite the file
-
-and page, and the app says "I don't know" when the evidence is missing.
+Try it: https://document-app-citationsgit-2rgn3rys63itqdrscto79x.streamlit.app/
 
 
 
-\*\*Stack:\*\* Python, Streamlit, LangChain, Chroma, PyMuPDF, bge-small embeddings,
+I built it with Python and Streamlit. PyMuPDF reads the PDFs, LangChain splits
 
-gpt-oss-20b on Groq
+the text, Chroma stores the embeddings (bge-small), and gpt-oss-20b on Groq
+
+writes the answers.
 
 
 
 \## How it works
 
-1\. Extract text page by page, keeping file name and page number
-
-2\. Split into overlapping chunks and embed them
-
-3\. Retrieve the top 4 chunks
-
-4\. Refuse if the best score is below 0.45, otherwise answer with citations
 
 
+The PDF text is read page by page and cut into small overlapping pieces. When
 
-\## Results
+you ask something, the app picks the 4 closest pieces and sends them to the
 
-20 questions (3 unanswerable) on a 6-page test handbook:
+model. If even the best one scores below 0.45, it doesn't call the model at all.
 
 
 
-| Metric | 100 tokens | 400 tokens |
-
-|---|---|---|
-
-| Hit rate@1 | 94% | 82% |
-
-| Hit rate@4 | 100% | 94% |
-
-| Correct answers | 90% | 90% |
-
-| Faithfulness (LLM-judged) | 100% | 100% |
-
-| Answer relevance (LLM-judged) | 100% | 100% |
-
-| Median latency | 1.05s | 1.29s |
-
-| Average cost per query (paid rate) | $0.000111 | $0.000212 |
+\## What I tested
 
 
 
-200 tokens was also tested (with an earlier 0.55 cut-off): hit rate@1 82%, hit rate@4 94%, correct 90%.
+I used 20 questions on a 6-page made-up handbook. Three of them have no answer
+
+in it.
 
 
 
-\## Limitations
+| | 100 tokens | 200 tokens | 400 tokens |
 
-\- The test set is small, and the cut-off was tuned on it
+|---|---|---|---|
 
-\- Scanned PDFs are not supported
+| Right page ranked first | 94% | 82% | 82% |
+
+| Right page in top 4 | 100% | 94% | 94% |
+
+| Correct answers | 90% | 90% | 90% |
+
+| Time per question (median) | 1.05s | 1.53s | 1.29s |
 
 
 
-\## Run it
+I kept 100 tokens because it found the right page more often. The 200 run used
+
+an older cut-off (0.55), so compare it with care.
+
+
+
+My first cut-off of 0.55 was too strict: it refused "Where is the head office?"
+
+even though the right page was found. Lowering it to 0.45 fixed that.
+
+
+
+\## What it can't do yet
+
+
+
+\- Read scanned PDFs
+
+\- Remember earlier questions in the chat
+
+\- Promise a correct answer. The test is small, and I tuned the cut-off on it
+
+
+
+\## Run it yourself
+
+
 
 &#x20;   pip install -r requirements.txt
 
-&#x20;   # add GROQ\_API\_KEY=your-key to a .env file
-
 &#x20;   streamlit run app.py
+
+
+
+You need a `.env` file with `GROQ\_API\_KEY=your-key`.
 
